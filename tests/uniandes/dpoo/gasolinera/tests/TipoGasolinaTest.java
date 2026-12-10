@@ -19,72 +19,72 @@ class TipoGasolinaTest
     private TipoGasolina tipoCorriente;
 
     @BeforeEach
-    void setUp( ) throws Exception
+    void setUp() throws Exception
     {
-        tipoCorriente = new TipoGasolina( CORRIENTE, VALOR_CORRIENTE, CANTIDAD_CORRIENTE );
+        tipoCorriente = new TipoGasolina(CORRIENTE, VALOR_CORRIENTE, CANTIDAD_CORRIENTE);
     }
 
     @Test
-    void testDespacharGasolinaOk( )
+    void testDespacharGasolinaOk()
     {
-        assertEquals( CANTIDAD_CORRIENTE, tipoCorriente.getCantidadDisponible( ), 0.001, "La cantidad inicial no es correcta" );
+        assertEquals(CANTIDAD_CORRIENTE, tipoCorriente.getCantidadDisponible(), 0.001, "La cantidad inicial no es correcta");
         try
         {
-            tipoCorriente.despacharGasolina( CANTIDAD_VENTA );
+            tipoCorriente.despacharGasolina(CANTIDAD_VENTA);
         }
-        catch( GasolinaInsuficienteException e )
+        catch(GasolinaInsuficienteException e)
         {
-            fail( "No debería estar acá porque hay suficiente gasolina: " + e.getMessage( ) );
+            fail("No debería estar acá porque hay suficiente gasolina: " + e.getMessage());
         }
 
-        assertEquals( CANTIDAD_CORRIENTE - CANTIDAD_VENTA, tipoCorriente.getCantidadDisponible( ), 0.001, "La cantidad actualizada no es correcta" );
+        assertEquals(CANTIDAD_CORRIENTE - CANTIDAD_VENTA, tipoCorriente.getCantidadDisponible(), 0.001, "La cantidad actualizada no es correcta");
     }
 
     @Test
-    void testDespacharGasolinaOkVarios( )
+    void testDespacharGasolinaOkVarios()
     {
-        assertEquals( CANTIDAD_CORRIENTE, tipoCorriente.getCantidadDisponible( ), 0.001, "La cantidad inicial no es correcta" );
+        assertEquals(CANTIDAD_CORRIENTE, tipoCorriente.getCantidadDisponible(), 0.001, "La cantidad inicial no es correcta");
         try
         {
-            tipoCorriente.despacharGasolina( CANTIDAD_VENTA );
-            tipoCorriente.despacharGasolina( CANTIDAD_VENTA );
-            tipoCorriente.despacharGasolina( CANTIDAD_VENTA );
+            tipoCorriente.despacharGasolina(CANTIDAD_VENTA);
+            tipoCorriente.despacharGasolina(CANTIDAD_VENTA);
+            tipoCorriente.despacharGasolina(CANTIDAD_VENTA);
         }
-        catch( GasolinaInsuficienteException e )
+        catch(GasolinaInsuficienteException e)
         {
-            fail( "No debería estar acá porque hay suficiente gasolina: " + e.getMessage( ) );
+            fail("No debería estar acá porque hay suficiente gasolina: " + e.getMessage());
         }
 
-        assertEquals( CANTIDAD_CORRIENTE - ( 3 * CANTIDAD_VENTA ), tipoCorriente.getCantidadDisponible( ), 0.001, "La cantidad actualizada no es correcta" );
+        assertEquals(CANTIDAD_CORRIENTE - (3 * CANTIDAD_VENTA), tipoCorriente.getCantidadDisponible(), 0.001, "La cantidad actualizada no es correcta");
     }
 
     @Test
-    void testDespacharGasolinaInsuficiente( )
+    void testDespacharGasolinaInsuficiente()
     {
-        assertEquals( CANTIDAD_CORRIENTE, tipoCorriente.getCantidadDisponible( ), 0.001, "La cantidad inicial no es correcta" );
+        assertEquals(CANTIDAD_CORRIENTE, tipoCorriente.getCantidadDisponible(), 0.001, "La cantidad inicial no es correcta");
         try
         {
-            tipoCorriente.despacharGasolina( CANTIDAD_VENTA );
-            tipoCorriente.despacharGasolina( CANTIDAD_VENTA );
-            tipoCorriente.despacharGasolina( CANTIDAD_VENTA );
+            tipoCorriente.despacharGasolina(CANTIDAD_VENTA);
+            tipoCorriente.despacharGasolina(CANTIDAD_VENTA);
+            tipoCorriente.despacharGasolina(CANTIDAD_VENTA);
         }
-        catch( GasolinaInsuficienteException e )
+        catch(GasolinaInsuficienteException e)
         {
-            fail( "No debería estar acá porque hay suficiente gasolina: " + e.getMessage( ) );
+            fail("No debería estar acá porque hay suficiente gasolina: " + e.getMessage());
         }
 
-        assertEquals( CANTIDAD_CORRIENTE - ( 3 * CANTIDAD_VENTA ), tipoCorriente.getCantidadDisponible( ), 0.001, "La cantidad actualizada no es correcta" );
+        assertEquals(CANTIDAD_CORRIENTE - (3 * CANTIDAD_VENTA), tipoCorriente.getCantidadDisponible(), 0.001, "La cantidad actualizada no es correcta");
 
         try
         {
-            tipoCorriente.despacharGasolina( CANTIDAD_VENTA );
-            fail( "No debería estar acá porque no había suficiente gasolina" );
+            tipoCorriente.despacharGasolina(CANTIDAD_VENTA);
+            fail("No debería estar acá porque no había suficiente gasolina");
         }
-        catch( GasolinaInsuficienteException e )
+        catch(GasolinaInsuficienteException e)
         {
         }
 
-        assertEquals( CANTIDAD_CORRIENTE - ( 3 * CANTIDAD_VENTA ), tipoCorriente.getCantidadDisponible( ), 0.001, "La venta fallida no debió actualizar el inventario de gasolina" );
+        assertEquals(CANTIDAD_CORRIENTE - (3 * CANTIDAD_VENTA), tipoCorriente.getCantidadDisponible(), 0.001, "La venta fallida no debió actualizar el inventario de gasolina");
     }
 
 }

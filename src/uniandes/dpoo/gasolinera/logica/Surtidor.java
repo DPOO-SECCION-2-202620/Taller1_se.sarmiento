@@ -30,19 +30,19 @@ public class Surtidor
      */
     private Empleado empleadoAsignado;
 
-    public Surtidor( Map<String, TipoGasolina> tiposGasolina, Empleado empleado )
+    public Surtidor(Map<String, TipoGasolina> tiposGasolina, Empleado empleado)
     {
         this.empleadoAsignado = empleado;
         this.tiposGasolina = tiposGasolina;
 
-        galonesVendidos = new HashMap<String, Double>( );
-        for( String nombreTipo : tiposGasolina.keySet( ) )
+        galonesVendidos = new HashMap<String, Double>();
+        for(String nombreTipo : tiposGasolina.keySet())
         {
-            galonesVendidos.put( nombreTipo, new Double( 0 ) );
+            galonesVendidos.put(nombreTipo, new Double(0));
         }
     }
 
-    public Empleado getEmpleadoAsignado( )
+    public Empleado getEmpleadoAsignado()
     {
         return empleadoAsignado;
     }
@@ -52,9 +52,9 @@ public class Surtidor
      * @param nombreTipoGasolina El nombre del tipo de gasolina
      * @return La cantidad de galones, o null si el tipo de gasolina no se ofrece en el surtidor
      */
-    public double getGalonesVendidos( String nombreTipoGasolina )
+    public double getGalonesVendidos(String nombreTipoGasolina)
     {
-        return galonesVendidos.get( nombreTipoGasolina );
+        return galonesVendidos.get(nombreTipoGasolina);
     }
 
     /**
@@ -62,20 +62,20 @@ public class Surtidor
      * @param nombreTipoGasolina El nombre del tipo de gasolina
      * @param cantidad La nueva cantidad que estará registrada en el surtidor
      */
-    public void cambiarGalonesVendidos( String nombreTipoGasolina, double cantidad )
+    public void cambiarGalonesVendidos(String nombreTipoGasolina, double cantidad)
     {
-        galonesVendidos.put( nombreTipoGasolina, cantidad );
+        galonesVendidos.put(nombreTipoGasolina, cantidad);
     }
 
     /**
      * Retorna un arreglo con los nombres de los tipos de gasolina disponibles en el surtidor
      * @return Un arreglo con un elemento por cada tipo de gasolina
      */
-    public String[] getTiposGasolina( )
+    public String[] getTiposGasolina()
     {
-        Set<String> conjuntoLlaves = tiposGasolina.keySet( );
+        Set<String> conjuntoLlaves = tiposGasolina.keySet();
         String[] dummy = new String[]{}; // Este arreglo vacío sirve solo para indicarle el tipo al método toArray de Collection
-        return conjuntoLlaves.toArray( dummy );
+        return conjuntoLlaves.toArray(dummy);
     }
 
     /**
@@ -83,9 +83,9 @@ public class Surtidor
      * @param nombreTipoGasolina El nombre del tipo de gasolina
      * @return Un objeto de tipo TipoGasolina o null si el nombre no existe
      */
-    public TipoGasolina getTipoGasolina( String nombreTipoGasolina )
+    public TipoGasolina getTipoGasolina(String nombreTipoGasolina)
     {
-        return tiposGasolina.get( nombreTipoGasolina );
+        return tiposGasolina.get(nombreTipoGasolina);
     }
 
     /**
@@ -99,16 +99,16 @@ public class Surtidor
      * @param cantidadEntregada La cantidad de galones de gasolina que se le entregaron al cliente
      * @return El precio de la compra, redondeado al entero más cercano
      */
-    public int venderGasolina( String nombreTipoGasolina, double cantidadEntregada )
+    public int venderGasolina(String nombreTipoGasolina, double cantidadEntregada)
     {
         // Calcular el precio de la gasolina vendida y registrar que el empleado tiene esa cantidad de dinero
-        TipoGasolina tipo = tiposGasolina.get( nombreTipoGasolina );
-        int precio = ( int )Math.round( tipo.getPrecioPorGalon( ) * cantidadEntregada );
-        empleadoAsignado.agregarDinero( precio );
+        TipoGasolina tipo = tiposGasolina.get(nombreTipoGasolina);
+        int precio = (int)Math.round(tipo.getPrecioPorGalon() * cantidadEntregada);
+        empleadoAsignado.agregarDinero(precio);
 
         // Actualizar la cantidad de gasolina vendida en el surtidor
-        double cantidadAnterior = galonesVendidos.get( nombreTipoGasolina );
-        galonesVendidos.put( nombreTipoGasolina, cantidadAnterior + cantidadEntregada );
+        double cantidadAnterior = galonesVendidos.get(nombreTipoGasolina);
+        galonesVendidos.put(nombreTipoGasolina, cantidadAnterior + cantidadEntregada);
 
         return precio;
     }

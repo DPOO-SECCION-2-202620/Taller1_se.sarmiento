@@ -15,34 +15,34 @@ public class TipoGasolina
 
     private double cantidadDisponible;
 
-    public TipoGasolina( String nombre, int precioPorGalon, double cantidadDisponible )
+    public TipoGasolina(String nombre, int precioPorGalon, double cantidadDisponible)
     {
         this.nombre = nombre;
         this.precioPorGalon = precioPorGalon;
         this.cantidadDisponible = cantidadDisponible;
     }
 
-    public String getNombre( )
+    public String getNombre()
     {
         return nombre;
     }
 
-    public int getPrecioPorGalon( )
+    public int getPrecioPorGalon()
     {
         return precioPorGalon;
     }
 
-    public double getCantidadDisponible( )
+    public double getCantidadDisponible()
     {
         return cantidadDisponible;
     }
 
-    public void despacharGasolina( double cantidadSolicitada ) throws GasolinaInsuficienteException
+    public void despacharGasolina(double cantidadSolicitada) throws GasolinaInsuficienteException
     {
         // Verificar si hay suficiente gasolina y lanzar una excepción si no alcanza
-        if( cantidadSolicitada > cantidadDisponible )
+        if(cantidadSolicitada > cantidadDisponible)
         {
-            GasolinaInsuficienteException ex = new GasolinaInsuficienteException( nombre, cantidadDisponible, cantidadSolicitada );
+            GasolinaInsuficienteException ex = new GasolinaInsuficienteException(nombre, cantidadDisponible, cantidadSolicitada);
             throw ex;
         }
 
@@ -51,7 +51,7 @@ public class TipoGasolina
     }
 
     @Override
-    public String toString( )
+    public String toString()
     {
         return this.nombre;
     }

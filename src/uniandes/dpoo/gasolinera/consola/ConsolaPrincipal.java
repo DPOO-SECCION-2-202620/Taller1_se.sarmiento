@@ -26,88 +26,88 @@ public class ConsolaPrincipal extends ConsolaBasica
      * 
      * El menú vuelve a mostrarse hasta que el usuario seleccione la opción para abandonar la aplicación.
      */
-    private void mostrarMenuPrincipal( )
+    private void mostrarMenuPrincipal()
     {
-        int opcionSeleccionada = mostrarMenu( "Menú principal", opcionesMenuPrincipal );
-        if( opcionSeleccionada == 1 )
+        int opcionSeleccionada = mostrarMenu("Menú principal", opcionesMenuPrincipal);
+        if(opcionSeleccionada == 1)
         {
-            usarGasolinera( );
+            usarGasolinera();
         }
-        else if( opcionSeleccionada == 2 )
+        else if(opcionSeleccionada == 2)
         {
-            ConsolaCrearGasolinera consolaCreacion = new ConsolaCrearGasolinera( );
-            laGasolinera = consolaCreacion.mostrarOpciones( );
+            ConsolaCrearGasolinera consolaCreacion = new ConsolaCrearGasolinera();
+            laGasolinera = consolaCreacion.mostrarOpciones();
         }
-        else if( opcionSeleccionada == 3 )
+        else if(opcionSeleccionada == 3)
         {
-            cargarGasolinera( );
+            cargarGasolinera();
         }
-        else if( opcionSeleccionada == 4 )
+        else if(opcionSeleccionada == 4)
         {
-            guardarGasolinera( );
+            guardarGasolinera();
         }
-        else if( opcionSeleccionada == 5 )
+        else if(opcionSeleccionada == 5)
         {
-            System.out.println( "Saliendo ..." );
-            System.exit( 0 );
+            System.out.println("Saliendo ...");
+            System.exit(0);
         }
-        mostrarMenuPrincipal( );
+        mostrarMenuPrincipal();
     }
 
     /**
      * Muestra las opciones para interactuar con una gasolinera, utilizando una instancia de la clase ConsolaUsarGasolinera
      */
-    private void usarGasolinera( )
+    private void usarGasolinera()
     {
-        if( laGasolinera != null )
+        if(laGasolinera != null)
         {
-            ConsolaUsarGasolinera consolaUso = new ConsolaUsarGasolinera( laGasolinera );
-            consolaUso.mostrarMenu( );
+            ConsolaUsarGasolinera consolaUso = new ConsolaUsarGasolinera(laGasolinera);
+            consolaUso.mostrarMenu();
         }
         else
         {
-            System.out.println( "No hay en este momento una gasolinera que pueda usarse" );
+            System.out.println("No hay en este momento una gasolinera que pueda usarse");
         }
     }
 
     /**
      * Le pide al usuario el nombre de un archivo y luego crea una nueva Gasolinera utilizando la información contenida en el archivo.
      */
-    private void cargarGasolinera( )
+    private void cargarGasolinera()
     {
-        String nombreArchivo = pedirCadenaAlUsuario( "Indique el archivo con la información de la gasolinera. El archivo debe estar dentro de la carpeta 'datos'" );
-        if( !nombreArchivo.trim( ).equals( "" ) )
+        String nombreArchivo = pedirCadenaAlUsuario("Indique el archivo con la información de la gasolinera. El archivo debe estar dentro de la carpeta 'datos'");
+        if(!nombreArchivo.trim().equals(""))
         {
-            File archivo = new File( "./datos/" + nombreArchivo );
+            File archivo = new File("./datos/" + nombreArchivo);
 
-            if( !archivo.exists( ) )
+            if(!archivo.exists())
             {
-                System.out.println( "El archivo indicado no existe" );
+                System.out.println("El archivo indicado no existe");
             }
             else
             {
                 try
                 {
-                    laGasolinera = Gasolinera.cargarEstado( archivo );
-                    System.out.println( "Se cargó la gasolinera a partir del archivo " + archivo.getAbsolutePath( ) );
+                    laGasolinera = Gasolinera.cargarEstado(archivo);
+                    System.out.println("Se cargó la gasolinera a partir del archivo " + archivo.getAbsolutePath());
                 }
-                catch( NumberFormatException e )
+                catch(NumberFormatException e)
                 {
-                    System.out.println( "Hubo un error leyendo el archivo: hay números con un formato incorrecto" );
-                    System.out.println( e.getMessage( ) );
-                    e.printStackTrace( );
+                    System.out.println("Hubo un error leyendo el archivo: hay números con un formato incorrecto");
+                    System.out.println(e.getMessage());
+                    e.printStackTrace();
                 }
-                catch( FileNotFoundException e )
+                catch(FileNotFoundException e)
                 {
-                    System.out.println( "No se encontró el archivo indicado" );
-                    System.out.println( e.getMessage( ) );
-                    e.printStackTrace( );
+                    System.out.println("No se encontró el archivo indicado");
+                    System.out.println(e.getMessage());
+                    e.printStackTrace();
                 }
-                catch( IOException e )
+                catch(IOException e)
                 {
-                    System.out.println( "No se pudo leer el archivo indicado" );
-                    System.out.println( e.getMessage( ) );
-                    e.printStackTrace( );
+                    System.out.println("No se pudo leer el archivo indicado");
+                    System.out.println(e.getMessage());
+                    e.printStackTrace();
                 }
             }
         }
@@ -117,36 +117,36 @@ public class ConsolaPrincipal extends ConsolaBasica
     /**
      * Le pide al usuario el nombre de un archivo y luego guarda en el archivo el estado de la gasolinera sobre la que se está trabajando.
      */
-    private void guardarGasolinera( )
+    private void guardarGasolinera()
     {
-        if( laGasolinera == null )
+        if(laGasolinera == null)
         {
-            System.out.println( "No hay ninguna gasolinera para guardar" );
+            System.out.println("No hay ninguna gasolinera para guardar");
         }
         else
         {
-            String nombreArchivo = pedirCadenaAlUsuario( "Indique el nombre del archivo donde guardará la gasolinera en su estado actual. El archivo se guardará dentro de la carpeta 'datos'" );
-            if( !nombreArchivo.trim( ).equals( "" ) )
+            String nombreArchivo = pedirCadenaAlUsuario("Indique el nombre del archivo donde guardará la gasolinera en su estado actual. El archivo se guardará dentro de la carpeta 'datos'");
+            if(!nombreArchivo.trim().equals(""))
             {
-                File archivo = new File( "./datos/" + nombreArchivo );
+                File archivo = new File("./datos/" + nombreArchivo);
 
                 boolean confirmar = true;
-                if( archivo.exists( ) )
+                if(archivo.exists())
                 {
-                    confirmar = pedirConfirmacionAlUsuario( "El archivo " + nombreArchivo + " ya existe. ¿Está seguro de que quiere reemplazarlo?" );
+                    confirmar = pedirConfirmacionAlUsuario("El archivo " + nombreArchivo + " ya existe. ¿Está seguro de que quiere reemplazarlo?");
                 }
-                if( confirmar )
+                if(confirmar)
                 {
                     try
                     {
-                        laGasolinera.guardarEstado( archivo );
-                        System.out.println( "El estado actual de la gasolinera fue salvado en el archivo " + archivo.getAbsolutePath( ) );
+                        laGasolinera.guardarEstado(archivo);
+                        System.out.println("El estado actual de la gasolinera fue salvado en el archivo " + archivo.getAbsolutePath());
                     }
-                    catch( IOException e )
+                    catch(IOException e)
                     {
-                        System.out.println( "Hubo problemas guardando la información en el archivo" );
-                        System.out.println( e.getMessage( ) );
-                        e.printStackTrace( );
+                        System.out.println("Hubo problemas guardando la información en el archivo");
+                        System.out.println(e.getMessage());
+                        e.printStackTrace();
                     }
                 }
             }
@@ -157,10 +157,10 @@ public class ConsolaPrincipal extends ConsolaBasica
      * Este es el método que se utiliza para iniciar la aplicación
      * @param args
      */
-    public static void main( String[] args )
+    public static void main(String[] args)
     {
-        ConsolaPrincipal c = new ConsolaPrincipal( );
-        c.mostrarMenuPrincipal( );
+        ConsolaPrincipal c = new ConsolaPrincipal();
+        c.mostrarMenuPrincipal();
     }
 
 }

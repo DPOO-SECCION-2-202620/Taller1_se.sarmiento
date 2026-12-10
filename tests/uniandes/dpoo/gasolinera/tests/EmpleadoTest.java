@@ -13,31 +13,31 @@ public class EmpleadoTest
     private Empleado e1;
 
     @BeforeEach
-    void setUp( ) throws Exception
+    void setUp() throws Exception
     {
-        e1 = new Empleado( "e1" );
+        e1 = new Empleado("e1");
     }
 
     @AfterEach
-    void tearDown( ) throws Exception
+    void tearDown() throws Exception
     {
     }
 
     @Test
-    void testEmpleado( )
+    void testEmpleado()
     {
-        assertEquals( "e1", e1.getNombre( ), "El nombre del empleado no es el correcto" );
-        assertEquals( 0, e1.getCantidadDinero( ), "El nuevo empleado no debería tener dinero" );
+        assertEquals("e1", e1.getNombre(), "El nombre del empleado no es el correcto");
+        assertEquals(0, e1.getCantidadDinero(), "El nuevo empleado no debería tener dinero");
     }
 
     @Test
-    void testAgregarDinero( )
+    void testAgregarDinero()
     {
-        assertEquals( 0, e1.getCantidadDinero( ), "El nuevo empleado no debería tener dinero" );
-        e1.agregarDinero( 100 );
-        assertEquals( 100, e1.getCantidadDinero( ), "El nuevo empleado ya debería tener dinero" );
-        e1.agregarDinero( 100 );
-        assertEquals( 200, e1.getCantidadDinero( ), "El nuevo empleado debería tener más dinero ahora" );
+        assertEquals(0, e1.getCantidadDinero(), "El nuevo empleado no debería tener dinero");
+        e1.agregarDinero(100);
+        assertEquals(100, e1.getCantidadDinero(), "El nuevo empleado ya debería tener dinero");
+        e1.agregarDinero(100);
+        assertEquals(200, e1.getCantidadDinero(), "El nuevo empleado debería tener más dinero ahora");
     }
 
 }

@@ -33,79 +33,79 @@ class SurtidorTest
     private Surtidor elSurtidor;
 
     @BeforeEach
-    void setUp( ) throws Exception
+    void setUp() throws Exception
     {
-        Map<String, TipoGasolina> tipos = new HashMap<String, TipoGasolina>( );
-        tipos.put( CORRIENTE, new TipoGasolina( CORRIENTE, VALOR_CORRIENTE, CANTIDAD_CORRIENTE ) );
-        tipos.put( PLUS, new TipoGasolina( PLUS, VALOR_PLUS, CANTIDAD_PLUS ) );
-        tipos.put( EXTRA, new TipoGasolina( EXTRA, VALOR_EXTRA, CANTIDAD_EXTRA ) );
+        Map<String, TipoGasolina> tipos = new HashMap<String, TipoGasolina>();
+        tipos.put(CORRIENTE, new TipoGasolina(CORRIENTE, VALOR_CORRIENTE, CANTIDAD_CORRIENTE));
+        tipos.put(PLUS, new TipoGasolina(PLUS, VALOR_PLUS, CANTIDAD_PLUS));
+        tipos.put(EXTRA, new TipoGasolina(EXTRA, VALOR_EXTRA, CANTIDAD_EXTRA));
 
-        Empleado empleado = new Empleado( "BOB" );
-        elSurtidor = new Surtidor( tipos, empleado );
+        Empleado empleado = new Empleado("BOB");
+        elSurtidor = new Surtidor(tipos, empleado);
     }
 
     @Test
-    public void testGetTiposGasolina( )
+    public void testGetTiposGasolina()
     {
-        String[] tipos = elSurtidor.getTiposGasolina( );
-        assertEquals( 3, tipos.length, "La cantidad de tipos de gasolina no es la correcta" );
+        String[] tipos = elSurtidor.getTiposGasolina();
+        assertEquals(3, tipos.length, "La cantidad de tipos de gasolina no es la correcta");
 
-        List<String> listaTipos = Arrays.asList( tipos );
-        assertTrue( listaTipos.contains( CORRIENTE ), "El nombre del tipo de gasolina CORRIENTE no está en los tipos retornados" );
-        assertTrue( listaTipos.contains( PLUS ), "El nombre del tipo de gasolina PLUS no está en los tipos retornados" );
-        assertTrue( listaTipos.contains( EXTRA ), "El nombre del tipo de gasolina EXTRA no está en los tipos retornados" );
+        List<String> listaTipos = Arrays.asList(tipos);
+        assertTrue(listaTipos.contains(CORRIENTE), "El nombre del tipo de gasolina CORRIENTE no está en los tipos retornados");
+        assertTrue(listaTipos.contains(PLUS), "El nombre del tipo de gasolina PLUS no está en los tipos retornados");
+        assertTrue(listaTipos.contains(EXTRA), "El nombre del tipo de gasolina EXTRA no está en los tipos retornados");
     }
 
     @Test
-    public void testGetTipoGasolina( )
+    public void testGetTipoGasolina()
     {
-        assertNull( elSurtidor.getTipoGasolina( "Diesel" ), "Debería retornar null si el tipo de gasolina no existe" );
+        assertNull(elSurtidor.getTipoGasolina("Diesel"), "Debería retornar null si el tipo de gasolina no existe");
 
-        assertEquals( CORRIENTE, elSurtidor.getTipoGasolina( CORRIENTE ).getNombre( ), "No retornó el tipo correcto" );
-        assertEquals( PLUS, elSurtidor.getTipoGasolina( PLUS ).getNombre( ), "No retornó el tipo correcto" );
-        assertEquals( EXTRA, elSurtidor.getTipoGasolina( EXTRA ).getNombre( ), "No retornó el tipo correcto" );
+        assertEquals(CORRIENTE, elSurtidor.getTipoGasolina(CORRIENTE).getNombre(), "No retornó el tipo correcto");
+        assertEquals(PLUS, elSurtidor.getTipoGasolina(PLUS).getNombre(), "No retornó el tipo correcto");
+        assertEquals(EXTRA, elSurtidor.getTipoGasolina(EXTRA).getNombre(), "No retornó el tipo correcto");
     }
 
     @Test
-    void testVenderGasolinaSimple( )
+    void testVenderGasolinaSimple()
     {
         double cantidad = 50;
-        int precio = elSurtidor.venderGasolina( CORRIENTE, cantidad );
-        int precioEsperado = ( int ) ( cantidad * VALOR_CORRIENTE );
-        assertEquals( precioEsperado, precio, "El precio calculado no es el esperado" );
+        int precio = elSurtidor.venderGasolina(CORRIENTE, cantidad);
+        int precioEsperado = (int) (cantidad * VALOR_CORRIENTE);
+        assertEquals(precioEsperado, precio, "El precio calculado no es el esperado");
 
-        assertEquals( cantidad, elSurtidor.getGalonesVendidos( CORRIENTE ), 0.001, "La cantidad de galones vendidos en el registro del surtidor no es correcta" );
+        assertEquals(cantidad, elSurtidor.getGalonesVendidos(CORRIENTE), 0.001, "La cantidad de galones vendidos en el registro del surtidor no es correcta");
 
-        Empleado e = elSurtidor.getEmpleadoAsignado( );
-        assertEquals( precioEsperado, e.getCantidadDinero( ), "La cantidad de dinero que tiene el empleado no es correcta" );
+        Empleado e = elSurtidor.getEmpleadoAsignado();
+        assertEquals(precioEsperado, e.getCantidadDinero(), "La cantidad de dinero que tiene el empleado no es correcta");
     }
 
     @Test
-    void testVenderGasolinaVariasVentas( )
+    void testVenderGasolinaVariasVentas()
     {
         double cantidad = 7;
         double galonesTotales = 0;
 
         int ventaTotal = 0;
 
-        for( int i = 0; i < 10; i++ )
+        for(int i = 0; i < 10; i++)
         {
-            int precio = elSurtidor.venderGasolina( CORRIENTE, cantidad );
+            int precio = elSurtidor.venderGasolina(CORRIENTE, cantidad);
 
-            int precioEsperado = ( int ) ( cantidad * VALOR_CORRIENTE );
-            assertEquals( precioEsperado, precio, "El precio calculado no es el esperado" );
+            int precioEsperado = (int) (cantidad * VALOR_CORRIENTE);
+            assertEquals(precioEsperado, precio, "El precio calculado no es el esperado");
 
             galonesTotales += cantidad;
-            assertEquals( galonesTotales, elSurtidor.getGalonesVendidos( CORRIENTE ), 0.001, "La cantidad de galones vendidos en el registro del surtidor no es correcta" );
+            assertEquals(galonesTotales, elSurtidor.getGalonesVendidos(CORRIENTE), 0.001, "La cantidad de galones vendidos en el registro del surtidor no es correcta");
 
             ventaTotal += precioEsperado;
-            Empleado e = elSurtidor.getEmpleadoAsignado( );
-            assertEquals( ventaTotal, e.getCantidadDinero( ), "La cantidad de dinero que tiene el empleado no es correcta" );
+            Empleado e = elSurtidor.getEmpleadoAsignado();
+            assertEquals(ventaTotal, e.getCantidadDinero(), "La cantidad de dinero que tiene el empleado no es correcta");
         }
     }
 
     @Test
-    void testVenderGasolinaVariosTipos( )
+    void testVenderGasolinaVariosTipos()
     {
         double cantidadCorriente = 5;
         double cantidadExtra = 9;
@@ -117,23 +117,23 @@ class SurtidorTest
 
         int ventaTotal = 0;
 
-        for( int i = 0; i < 10; i++ )
+        for(int i = 0; i < 10; i++)
         {
-            int precioCorriente = elSurtidor.venderGasolina( CORRIENTE, cantidadCorriente );
-            int precioExtra = elSurtidor.venderGasolina( EXTRA, cantidadExtra );
-            int precioPlus = elSurtidor.venderGasolina( PLUS, cantidadPlus );
+            int precioCorriente = elSurtidor.venderGasolina(CORRIENTE, cantidadCorriente);
+            int precioExtra = elSurtidor.venderGasolina(EXTRA, cantidadExtra);
+            int precioPlus = elSurtidor.venderGasolina(PLUS, cantidadPlus);
 
             galonesCorriente += cantidadCorriente;
             galonesExtra += cantidadExtra;
             galonesPlus += cantidadPlus;
 
-            assertEquals( galonesCorriente, elSurtidor.getGalonesVendidos( CORRIENTE ), 0.001, "La cantidad de galones vendidos en el registro del surtidor no es correcta" );
-            assertEquals( galonesExtra, elSurtidor.getGalonesVendidos( EXTRA ), 0.001, "La cantidad de galones vendidos en el registro del surtidor no es correcta" );
-            assertEquals( galonesPlus, elSurtidor.getGalonesVendidos( PLUS ), 0.001, "La cantidad de galones vendidos en el registro del surtidor no es correcta" );
+            assertEquals(galonesCorriente, elSurtidor.getGalonesVendidos(CORRIENTE), 0.001, "La cantidad de galones vendidos en el registro del surtidor no es correcta");
+            assertEquals(galonesExtra, elSurtidor.getGalonesVendidos(EXTRA), 0.001, "La cantidad de galones vendidos en el registro del surtidor no es correcta");
+            assertEquals(galonesPlus, elSurtidor.getGalonesVendidos(PLUS), 0.001, "La cantidad de galones vendidos en el registro del surtidor no es correcta");
 
             ventaTotal += precioCorriente + precioExtra + precioPlus;
-            Empleado e = elSurtidor.getEmpleadoAsignado( );
-            assertEquals( ventaTotal, e.getCantidadDinero( ), "La cantidad de dinero que tiene el empleado no es correcta" );
+            Empleado e = elSurtidor.getEmpleadoAsignado();
+            assertEquals(ventaTotal, e.getCantidadDinero(), "La cantidad de dinero que tiene el empleado no es correcta");
         }
     }
 }
